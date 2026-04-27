@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Чингис — AI & Автоматизация</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #333;
+            background-color: #fff;
+        }
+
+        /* ШАПКА */
+        header {
+            background: linear-gradient(135deg, #1a4a1a, #1e5c1e);
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #e94560;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 24px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #e94560;
+        }
+
+        /* ГЕРОЙ — главный экран */
+        .hero {
+            background: linear-gradient(135deg, #1a4a1a, #1e5c1e);
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: #e94560;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #aaa;
+            margin-bottom: 40px;
+        }
+
+        .hero button {
+            background-color: #e94560;
+            color: white;
+            border: none;
+            padding: 16px 36px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .hero button:hover {
+            transform: scale(1.05);
+        }
+
+        /* УСЛУГИ */
+        .services {
+            padding: 80px 40px;
+            text-align: center;
+            background-color: #f8f9fa;
+        }
+
+        .services h2 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .services .subtitle {
+            color: #777;
+            margin-bottom: 48px;
+            font-size: 17px;
+        }
+
+        .cards {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 32px 24px;
+            width: 260px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+        }
+
+        .card .icon {
+            font-size: 40px;
+            margin-bottom: 16px;
+        }
+
+        .card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #777;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* ФОРМА */
+        .contact {
+            padding: 80px 40px;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .contact .subtitle {
+            color: #777;
+            margin-bottom: 40px;
+            font-size: 17px;
+        }
+
+        .form-box {
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 14px;
+            color: #555;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            margin: 6px 0 20px 0;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.2s;
+            outline: none;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #e94560;
+        }
+
+        .form-box button {
+            width: 100%;
+            background-color: #e94560;
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 17px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .form-box button:hover {
+            background-color: #c73652;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 16px;
+            background-color: #f0fff4;
+            border-radius: 10px;
+            border-left: 4px solid #38a169;
+            display: none;
+            text-align: left;
+        }
+
+        /* ФУТЕР */
+        footer {
+            background: #1a4a1a;
+            color: #aaa;
+            text-align: center;
+            padding: 24px;
+            font-size: 14px;
+        }
+
+        /* МОБИЛЬНАЯ ВЕРСИЯ */
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 32px; }
+            header { flex-direction: column; gap: 12px; }
+            nav a { margin-left: 12px; }
+            .services, .contact { padding: 60px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <header>
+        <div class="logo">Чингис.AI</div>
+        <nav>
+            <a href="#services">Услуги</a>
+            <a href="#contact">Контакт</a>
+        </nav>
+    </header>
+
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+    <section class="hero">
+        <h1>Автоматизирую бизнес<br>с помощью <span>AI</span></h1>
+        <p>Сайты, боты, интеграции — берёте заявки пока вы спите</p>
+        <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+            Оставить заявку
+        </button>
+    </section>
+
+    <!-- УСЛУГИ -->
+    <section class="services" id="services">
+        <h2>Что я делаю</h2>
+        <p class="subtitle">Помогаю бизнесу работать быстрее и умнее</p>
+        <div class="cards">
+            <div class="card">
+                <div class="icon">🤖</div>
+                <h3>AI-автоматизация</h3>
+                <p>Настраиваю умных помощников которые берут рутину на себя</p>
+            </div>
+            <div class="card">
+                <div class="icon">🌐</div>
+                <h3>Сайты и лендинги</h3>
+                <p>Создаю быстрые сайты которые конвертируют посетителей в клиентов</p>
+            </div>
+            <div class="card">
+                <div class="icon">⚡</div>
+                <h3>Интеграции</h3>
+                <p>Связываю CRM, Telegram, Google Sheets и другие сервисы вместе</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ФОРМА -->
+    <section class="contact" id="contact">
+        <h2>Оставить заявку</h2>
+        <p class="subtitle">Напишите — отвечу в течение часа</p>
+        <div class="form-box">
+            <label>Ваше имя</label>
+            <input type="text" id="name" placeholder="Чингис">
+
+            <label>Телефон или Telegram</label>
+            <input type="text" id="phone" placeholder="+7 999 000 00 00">
+
+            <label>Город</label>
+            <input type="text" id="city" placeholder="Алматы, Москва...">
+
+            <label>Что нужно сделать?</label>
+            <textarea id="task" rows="4" placeholder="Опишите вашу задачу..."></textarea>
+
+            <button onclick="submitForm()">Отправить заявку →</button>
+
+            <div id="result"></div>
+        </div>
+    </section>
+
+    <!-- ФУТЕР -->
+    <footer>
+        <p>© 2026 Чингис.AI — Автоматизация бизнеса</p>
+    </footer>
+
+    <script>
+        const BOT_TOKEN = '8741317764:AAGIK6SmaZ_YS-wITMWCE0DLRNNkpFTFfL8';
+        const CHAT_ID = '464917058';
+        const SHEET_URL = 'https://script.google.com/macros/s/AKfycbz6E3WJ5k35RAVIOcjob6ox08DYeBSUlosvjIX82vhzlGDTtMamli44ZGd1rwJl6dLEqQ/exec';
+
+        async function submitForm() {
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const city = document.getElementById('city').value;
+            const task = document.getElementById('task').value;
+
+            if (!name || !phone || !city || !task) {
+                alert('Заполните все поля!');
+                return;
+            }
+
+            const text = `📩 Новая заявка!\n\n👤 Имя: ${name}\n📞 Контакт: ${phone}\n🏙 Город: ${city}\n📝 Задача: ${task}`;
+
+            await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ chat_id: CHAT_ID, text: text })
+            });
+
+            const formData = new URLSearchParams();
+            formData.append('name', name);
+            formData.append('phone', phone);
+            formData.append('city', city);
+            formData.append('task', task);
+
+            await fetch(SHEET_URL, {
+                method: 'POST',
+                body: formData,
+                mode: 'no-cors'
+            });
+
+            const result = document.getElementById('result');
+            result.style.display = 'block';
+            result.innerHTML = `
+                <strong>✅ Заявка принята!</strong><br><br>
+                Имя: ${name}<br>
+                Контакт: ${phone}<br>
+                Город: ${city}<br>
+                Задача: ${task}<br><br>
+                <em>Свяжусь с вами в течение часа.</em>
+            `;
+        }
+    </script>
+
+</body>
+</html>
